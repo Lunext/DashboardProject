@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct DashboardProjectApp: App {
+    private let appCoordinator: AppCoordinator
+
+    init() {
+        appCoordinator = DependencyContainer.shared.resolve(AppCoordinator.self)
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            appCoordinator.start()
         }
     }
 }
